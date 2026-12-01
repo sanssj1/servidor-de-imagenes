@@ -24,11 +24,11 @@ Documentar de forma visual y clara la solución terminada: su arquitectura de re
 - Diseño responsive con menú móvil, animaciones y barra de progreso de lectura.
 - Galería de fotografías con ampliación mediante lightbox.
 - Botones para copiar comandos y fragmentos de configuración.
-- Reproductor HTML5 para videos/instalacion-ubuntu-server.mp4.
+- Reproductor HTML5 para assets/videos/instalacion-ubuntu-server.mp4.
 
 ## Fotografías y video
 
-La galería incorpora equipo-proyecto.png, rack-netplan.jpg, prueba-conectividad.jpg y diagnostico-interfaces.jpg. El video de demostración se incorporará en videos/instalacion-ubuntu-server.mp4; mientras no esté disponible, la página muestra una presentación visual integrada en su lugar.
+La galería incorpora equipo-proyecto.png, rack-netplan.jpg, prueba-conectividad.jpg y diagnostico-interfaces.jpg. El video de demostración se incorporará en assets/videos/instalacion-ubuntu-server.mp4; mientras no esté disponible, la página muestra una presentación visual integrada en su lugar.
 
 ## Estructura de archivos
 
@@ -37,11 +37,11 @@ La galería incorpora equipo-proyecto.png, rack-netplan.jpg, prueba-conectividad
     ├── styles.css
     ├── script.js
     ├── README.md
-    ├── equipo-proyecto.png
-    ├── rack-netplan.jpg
-    ├── prueba-conectividad.jpg
-    ├── diagnostico-interfaces.jpg
-    └── videos/
+    |-- assets/fotos/equipo-proyecto.png
+    |-- assets/fotos/rack-netplan.jpg
+    |-- assets/fotos/prueba-conectividad.jpg
+    |-- assets/fotos/diagnostico-interfaces.jpg
+    |-- assets/videos/
         └── instalacion-ubuntu-server.mp4
 
 ## Uso local
