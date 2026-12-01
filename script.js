@@ -7,6 +7,8 @@
   const lightboxImage = document.getElementById('lightboxImage');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
+  const installationVideo = document.getElementById('installationVideo');
+  const videoPlaceholder = document.getElementById('videoPlaceholder');
   let toastTimer;
 
   navToggle?.addEventListener('click', () => {
@@ -37,7 +39,7 @@
 
   document.querySelectorAll('[data-copy]').forEach(button => {
     button.addEventListener('click', async () => {
-      const text = button.classList.contains("copy-button") ? (document.querySelector(".code-panel pre code")?.textContent || "") : (button.getAttribute("data-copy") || "");
+      const text = button.getAttribute("data-copy") || "";
       try {
         await navigator.clipboard.writeText(text);
         showToast('Copiado al portapapeles');
@@ -78,6 +80,18 @@
   lightboxClose?.addEventListener('click', closeLightbox);
   lightbox?.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+
+  if (installationVideo && videoPlaceholder) {
+    installationVideo.addEventListener('loadedmetadata', () => {
+      videoPlaceholder.hidden = true;
+      installationVideo.classList.add('video-ready');
+    });
+    installationVideo.addEventListener('error', () => {
+      videoPlaceholder.hidden = false;
+      installationVideo.classList.remove('video-ready');
+    });
+    installationVideo.load();
+  }
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
